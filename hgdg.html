@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agatha Christie</title>
+<style>
+html { scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+body { margin: 0; padding-top: 100px; background: #172a2e; color: #f3ead7; font-family: Georgia, serif; line-height: 1.6; }
+
+.header { position: fixed; top: 0; left: 0; width: 100%; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 24px; background: #5a1f2b; border-bottom: 3px solid #d6a84b; }
+.logo { font-size: 24px; font-weight: bold; }
+.logo small { display: block; font-size: 13px; font-weight: normal; color: #f0cf8a; }
+.menu a { color: #f3ead7; text-decoration: none; margin-left: 16px; font-size: 15px; }
+.menu a:hover { color: #f0cf8a; text-decoration: underline; }
+.burger { display: none; font-size: 24px; background: none; color: #f3ead7; border: 1px solid #d6a84b; border-radius: 6px; cursor: pointer; }
+
+section { max-width: 900px; margin: 0 auto; padding: 30px 20px; scroll-margin-top: 90px; }
+h1 { font-size: 42px; line-height: 1.2; margin: 10px 0; }
+h2 { color: #f0cf8a; border-bottom: 2px solid #d6a84b; padding-bottom: 6px; }
+
+table { width: 100%; border-collapse: collapse; background: #20393e; }
+th, td { border: 1px solid #5d7a7e; padding: 10px; text-align: left; }
+th { background: #5a1f2b; }
+
+.box { background: #f3ead7; color: #2b1d1a; border-radius: 6px; padding: 18px 20px; margin-top: 22px; border-left: 8px solid #d6a84b; }
+.box h3 { margin-top: 0; }
+button.btn { padding: 8px 18px; margin: 6px 6px 0 0; border: 1px solid #5a1f2b; border-radius: 6px; background: #5a1f2b; color: #fff; font-family: inherit; font-size: 15px; cursor: pointer; }
+button.btn:hover { filter: brightness(1.25); }
+input[type="text"], input[type="number"] { padding: 6px 10px; max-width: 100%; border: 1px solid #8a6d5c; border-radius: 6px; font-family: inherit; }
+.result { font-weight: bold; margin-top: 10px; }
+
+.bar { background: #20393e; border-radius: 20px; margin-bottom: 12px; }
+.bar div { background: #d6a84b; color: #2b1d1a; border-radius: 20px; padding: 2px 12px; font-weight: bold; white-space: nowrap; }
+
+@media (max-width: 768px) {
+    .burger { display: block; }
+    .menu { display: none; width: 100%; }
+    .menu.open { display: block; }
+    .menu a { display: block; margin: 8px 0; }
+    h1 { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">Agatha Christie<small>Ագաթա Քրիստի. կյանքի պատմությունը</small></div>
+    <button class="burger" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    <div class="menu" id="menu">
+        <a href="#life">Life</a>
+        <a href="#books">Books</a>
+        <a href="#history">History</a>
+        <a href="#games">Games</a>
+        <a href="#quiz">Final quiz</a>
+    </div>
+</div>
+
+<section id="life">
+    <h1>The Queen of Crime</h1>
+    <p>Agatha Christie (1890–1976) was an English writer of detective stories. She created two famous detectives, Hercule Poirot and Miss Marple. Her books have been translated into more than 100 languages.</p>
+
+    <h2>Childhood / Մանկությունը</h2>
+    <p>Her full name at birth was Agatha Mary Clarissa Miller. She was the youngest of three children in a comfortable family. She was mostly educated at home and taught herself to read when she was about five years old. As a child she often played alone and invented imaginary friends. Later she studied singing and piano in Paris, but she was too shy to perform in public.</p>
+    <p>Մանկուց Ագաթան սիրում էր կարդալ և պատմություններ հորինել։</p>
+
+    <h2>The first novel</h2>
+    <p>Her older sister Madge once said that Agatha could not write a good detective story. Agatha accepted the challenge. During the First World War she worked as a nurse and later in a pharmacy, where she learned about medicines and poisons. This knowledge helped her to write The Mysterious Affair at Styles. Several publishers rejected the book before it was finally printed.</p>
+
+    <h2>Her life / Նրա կյանքը</h2>
+    <table>
+        <tr><th>Year</th><th>Event</th></tr>
+        <tr><td>1890</td><td>Born on 15 September in Torquay, England</td></tr>
+        <tr><td>1914</td><td>Married Archibald Christie and began working as a volunteer nurse</td></tr>
+        <tr><td>1920</td><td>Published her first novel, The Mysterious Affair at Styles</td></tr>
+        <tr><td>1926</td><td>Disappeared for 11 days and was found in a hotel in Harrogate</td></tr>
+        <tr><td>1930</td><td>Married the archaeologist Max Mallowan</td></tr>
+        <tr><td>1971</td><td>Received the title of Dame</td></tr>
+        <tr><td>1976</td><td>Died on 12 January</td></tr>
+    </table>
+
+    <h2>A real mystery</h2>
+    <p>The year 1926 was very difficult for her. Her mother died, and her husband asked for a divorce. In December her car was found abandoned, and Agatha was missing. Police and many volunteers searched for her, and newspapers wrote about the case every day. She was found 11 days later in a hotel, registered under another name. She never fully explained what had happened.</p>
+
+    <div class="box">
+        <h3>Fill in the blanks / Լրացրու բաց թողնված բառերը</h3>
+        <p>Agatha Christie was born in <input type="text" id="blank1">, England.</p>
+        <p>Her detective Hercule <input type="text" id="blank2"> is from Belgium.</p>
+        <p>Her second husband was an <input type="text" id="blank3">.</p>
+        <button class="btn" onclick="checkBlanks()">Check / Ստուգել</button>
+        <div class="result" id="blankResult"></div>
+    </div>
+</section>
+
+<section id="books">
+    <h2>Famous books / Հայտնի գրքերը</h2>
+    <table>
+        <tr><th>Year</th><th>Title</th><th>Detective</th></tr>
+        <tr><td>1926</td><td>The Murder of Roger Ackroyd</td><td>Poirot</td></tr>
+        <tr><td>1930</td><td>The Murder at the Vicarage</td><td>Miss Marple</td></tr>
+        <tr><td>1934</td><td>Murder on the Orient Express</td><td>Poirot</td></tr>
+        <tr><td>1937</td><td>Death on the Nile</td><td>Poirot</td></tr>
+        <tr><td>1939</td><td>And Then There Were None</td><td>No main detective</td></tr>
+    </table>
+
+    <h2>Her detectives / Նրա խուզարկուները</h2>
+    <p><strong>Hercule Poirot</strong> is a former Belgian police officer. He is small, very neat and proud of his moustache. He solves crimes by using his "little grey cells", which means his brain. He carefully studies people and small details.</p>
+    <p><strong>Miss Marple</strong> is an elderly woman from the village of St Mary Mead. She looks quiet and harmless, but she understands human nature very well. She often compares criminals with people from her own village.</p>
+
+    <h2>Why are her books popular?</h2>
+    <p>Christie used clear and simple language, so her books are easy to read. She gave the reader clues, but she also led the reader in the wrong direction. There are usually several suspects, and each of them has a secret. The solution often comes as a big surprise at the end.</p>
+
+    <h2>Her works in numbers</h2>
+    <p>Detective novels</p>
+    <div class="bar"><div style="width: 100%;">66</div></div>
+    <p>Short story collections</p>
+    <div class="bar"><div style="width: 21%;">14</div></div>
+    <p>Novels under the name Mary Westmacott</p>
+    <div class="bar"><div style="width: 10%;">6</div></div>
+
+    <div class="box">
+        <h3>Reading calculator</h3>
+        <p>How many of her 66 detective novels can you read each month?</p>
+        <input type="number" id="perMonth" placeholder="For example: 2">
+        <button class="btn" onclick="countMonths()">Calculate</button>
+        <div class="result" id="monthResult"></div>
+    </div>
+</section>
+
+<section id="history">
+    <h2>Christie and history / Պատմությունը</h2>
+    <p>Christie was not a professional historian, but history was an important part of her life. With her husband Max Mallowan she travelled to archaeological sites in Iraq and Syria. She helped to clean and photograph ancient objects.</p>
+    <p>Her experience inspired books such as Murder in Mesopotamia (1936). Death Comes as the End (1944) takes place in ancient Egypt.</p>
+
+    <p>In 1930 she visited the ancient city of Ur, where she met Max Mallowan. After their marriage she often spent several months a year on excavations. She used face cream to clean delicate ivory objects. She also wrote her books there, far from the noise of London.</p>
+    <p>Her memoir Come, Tell Me How You Live describes daily life at the sites with humour. Through her stories, many readers became interested in the history of the Middle East.</p>
+
+    <h2>Her legacy / Նրա ժառանգությունը</h2>
+    <p>Christie wrote for more than fifty years. Today her stories are still read, filmed and performed in theatres. Her autobiography was published in 1977, after her death.</p>
+    <p>Ագաթա Քրիստին համարվում է աշխարհի ամենահայտնի դետեկտիվ գրողներից մեկը։</p>
+
+    <div class="box">
+        <h3>Did you know? / Գիտեի՞ր</h3>
+        <p id="fact">Her play The Mousetrap opened in London in 1952.</p>
+        <button class="btn" onclick="nextFact()">Next fact</button>
+    </div>
+</section>
+
+<section id="games">
+    <h2>Mini games / Խաղեր</h2>
+    <div class="box">
+        <h3>Which book came first?</h3>
+        <button class="btn" onclick="firstBook('nile')">Death on the Nile</button>
+        <button class="btn" onclick="firstBook('styles')">The Mysterious Affair at Styles</button>
+        <button class="btn" onclick="firstBook('orient')">Murder on the Orient Express</button>
+        <div class="result" id="gameResult"></div>
+    </div>
+
+    <div class="box">
+        <h3>True or false? Check the true sentences</h3>
+        <label><input type="checkbox" id="true1"> Miss Marple lives in a village.</label><br>
+        <label><input type="checkbox" id="false1"> Poirot is French.</label><br>
+        <label><input type="checkbox" id="true2"> Christie knew a lot about poisons.</label><br>
+        <button class="btn" onclick="checkBoxes()">Check / Ստուգել</button>
+        <div class="result" id="boxResult"></div>
+    </div>
+</section>
+
+<section id="quiz">
+    <h2>Final quiz / Վերջնական հարցերը</h2>
+    <div class="box">
+        <p id="counter"></p>
+        <h3 id="question"></h3>
+        <button class="btn" id="option0" onclick="answer(0)"></button>
+        <button class="btn" id="option1" onclick="answer(1)"></button>
+        <button class="btn" id="option2" onclick="answer(2)"></button>
+        <div class="result" id="message"></div>
+        <button class="btn" onclick="nextQuestion()">Next / Հաջորդը</button>
+    </div>
+</section>
+
+<script>
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("open");
+}
+
+function showResult(id, isRight, text) {
+    let out = document.getElementById(id);
+    out.textContent = text;
+    out.style.color = isRight ? "green" : "#b00020";
+}
+
+function checkBlanks() {
+    let a = document.getElementById("blank1").value.trim().toLowerCase();
+    let b = document.getElementById("blank2").value.trim().toLowerCase();
+    let c = document.getElementById("blank3").value.trim().toLowerCase();
+
+    if (a === "torquay" && b === "poirot" && c === "archaeologist") {
+        showResult("blankResult", true, "All answers are correct! / Ճիշտ է");
+    } else {
+        showResult("blankResult", false, "At least one answer is wrong. / Սխալ է");
+    }
+}
+
+function countMonths() {
+    let books = parseFloat(document.getElementById("perMonth").value);
+    if (isNaN(books) || books <= 0) {
+        showResult("monthResult", false, "Please enter a positive number.");
+    } else {
+        let months = Math.ceil(66 / books);
+        showResult("monthResult", true, "You will need " + months + " month(s).");
+    }
+}
+
+let facts = [
+    "Her play The Mousetrap opened in London in 1952.",
+    "She worked in a hospital pharmacy and learned about poisons.",
+    "She wrote about life at archaeological sites in Come, Tell Me How You Live."
+];
+let factNumber = 0;
+
+function nextFact() {
+    factNumber = factNumber + 1;
+    if (factNumber >= facts.length) {
+        factNumber = 0;
+    }
+    document.getElementById("fact").textContent = facts[factNumber];
+}
+
+function firstBook(book) {
+    if (book === "styles") {
+        showResult("gameResult", true, "Correct! It was published in 1920.");
+    } else {
+        showResult("gameResult", false, "Try again. / Փորձիր նորից");
+    }
+}
+
+function checkBoxes() {
+    let t1 = document.getElementById("true1").checked;
+    let f1 = document.getElementById("false1").checked;
+    let t2 = document.getElementById("true2").checked;
+
+    if (t1 && t2 && !f1) {
+        showResult("boxResult", true, "Excellent, detective!");
+    } else {
+        showResult("boxResult", false, "Not quite. Think again.");
+    }
+}
+
+let questions = [
+    { text: "When was Agatha Christie born?", options: ["1890", "1920", "1945"], right: 0 },
+    { text: "Where is Hercule Poirot from?", options: ["France", "Belgium", "England"], right: 1 },
+    { text: "What was her first published novel?", options: ["Death on the Nile", "The Big Four", "The Mysterious Affair at Styles"], right: 2 },
+    { text: "What was Max Mallowan's job?", options: ["Archaeologist", "Doctor", "Actor"], right: 0 },
+    { text: "Which detective is an old lady?", options: ["Poirot", "Miss Marple", "Hastings"], right: 1 },
+    { text: "For how many days did she disappear in 1926?", options: ["3", "30", "11"], right: 2 }
+];
+let current = 0;
+let score = 0;
+let answered = [];
+
+function showQuestion() {
+    let q = questions[current];
+    document.getElementById("counter").textContent = "Question " + (current + 1) + " / " + questions.length + " · Score: " + score;
+    document.getElementById("question").textContent = q.text;
+    for (let i = 0; i < 3; i++) {
+        document.getElementById("option" + i).textContent = q.options[i];
+    }
+    document.getElementById("message").textContent = "";
+}
+
+function answer(choice) {
+    if (answered[current]) {
+        showResult("message", false, "You have already answered this question.");
+        return;
+    }
+    answered[current] = true;
+    let isRight = choice === questions[current].right;
+    if (isRight) {
+        score = score + 1;
+    }
+    showQuestion();
+    showResult("message", isRight, isRight ? "Correct! / Ճիշտ է" : "Wrong. / Սխալ է");
+}
+
+function nextQuestion() {
+    current = current + 1;
+    if (current >= questions.length) {
+        current = 0;
+    }
+    showQuestion();
+}
+
+showQuestion();
+</script>
+</body>
+</html>
